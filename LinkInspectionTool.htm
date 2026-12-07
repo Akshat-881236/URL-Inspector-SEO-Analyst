@@ -278,6 +278,10 @@ iframe{display:none}
   <p>This tool is provided for educational purposes only. The creators are not responsible for any misuse or damage caused by using this tool. Always exercise caution when visiting external links. This tool does not guarantee the safety of any links. Use it at your own risk.</p>
   <p>Also this project is open-source and free to use. If you find it useful, consider starring the repository on GitHub to support further development.</p>
 
+  <h3>Other Tools & Services</h3>
+  <p>Visitors can also explore the following tools or service provided by the Same developer created and maintain by <a href="https://akshat-881236.github.io/AkshatNetworkHub/" target="_blank">Akshat Network Hub</a>:</p>
+  <ul contentType="otherServicesAndTools" id="otherServicesAndTools" aria-label="Other services and tools"></ul>
+
   <h3>About the Creator -</h3>
   <p>Hey there! I'm <a href="https://akshat-881236.github.io/LocalRepo/" target="_blank" rel="noopener noreferrer">Akshat Prasad</a>, a passionate web developer and open-source enthusiast. I created this Link Inspection and Crawler Tool to help users quickly analyze my GitHub Pages sites and understand my projects link structure. With a focus on simplicity and efficiency, this tool is designed to provide valuable insights while being easy to use. If you have any feedback or suggestions for improvement, feel free to reach out or contribute to the project on GitHub!</p>
   <div class="card">
@@ -347,6 +351,385 @@ const repo = u => {
 const getPreviewImage = (url) => {
   return `https://image.thum.io/get/width/800/crop/600/noanimate/${encodeURIComponent(url)}`;
 };
+
+(() => {
+    "use strict";
+
+    /* ==========================================
+       AKSHAT NETWORK HUB
+       DYNAMIC OTHER TOOLS & SERVICES REGISTRY
+    ========================================== */
+
+    const otherServices = [
+
+        // ======================================
+        // ANH URL INSPECTION & SEO TOOLS
+        // ======================================
+
+        {
+            id: 1,
+            title: "ANH Source Code Inspection Tool",
+            description:
+                "Inspect ANH webpages through iframe preview, source code viewer and basic SEO analysis.",
+            link:
+                "https://akshat-881236.github.io/URL-Inspector-SEO-Analyst/"
+        },
+
+        {
+            id: 2,
+            title: "ANH Advance Inspection Tool",
+            description:
+                "Advanced inspection of on-page SEO, metadata, structured data, canonical URLs and webpage elements.",
+            link:
+                "https://akshat-881236.github.io/URL-Inspector-SEO-Analyst/AdvanceInspectionTool.htm"
+        },
+
+        {
+            id: 3,
+            title: "GitHub Pages Advanced SEO Analyzer",
+            description:
+                "Analyze and compare SEO factors of GitHub Pages websites with heuristic SEO scoring.",
+            link:
+                "https://akshat-881236.github.io/URL-Inspector-SEO-Analyst/GlobalGithubPagesAdvanceSEOInspectionTool.htm"
+        },
+
+        {
+            id: 4,
+            title: "ANH Link Inspection & Crawler Tool",
+            description:
+                "Inspect internal and external links, recursively crawl webpages and classify discovered URLs.",
+            link:
+                "https://akshat-881236.github.io/URL-Inspector-SEO-Analyst/LinkInspectionTool.htm"
+        },
+
+        // ======================================
+        // VALIDATION & AI URL ANALYSIS
+        // ======================================
+
+        {
+            id: 5,
+            title: "ANH Validation System",
+            description:
+                "Validation system for trusted identity metadata and runtime verification support.",
+            link:
+                "https://akshat-145609.github.io/ValidationSystem/"
+        },
+
+        {
+            id: 6,
+            title: "AI URL Auditor",
+            description:
+                "AI-powered URL auditing and website analysis service.",
+            link:
+                "https://ai-advance-url-analyzer.vercel.app/"
+        },
+
+        // ======================================
+        // EDUCATION & OTHER DIGITAL SERVICES
+        // ======================================
+
+        {
+            id: 7,
+            title: "DPGNotes – Academic Notes & Exam PYQs",
+            description:
+                "Academic notes, previous year questions, university resources, assignment solutions and placement preparation.",
+            link:
+                "https://dpgnotes.web.app/"
+        },
+
+        {
+            id: 8,
+            title: "DigiIndia – Student Collaboration",
+            description:
+                "Student collaboration and digital educational resources platform.",
+            link:
+                "https://digiindia-studentcollaboration.web.app/search.html"
+        },
+
+        {
+            id: 9,
+            title: "Codagenda",
+            description:
+                "Coding-related digital service and development resources.",
+            link:
+                "https://codagenda.akshatpsd2005.workers.dev/"
+        }
+
+    ];
+
+
+    /* ==========================================
+       CONFIGURATION
+    ========================================== */
+
+    const CONFIG = {
+        listSelector: 'ul[contentType="otherServicesAndTools"]',
+
+        jsonLdId: "anh-other-services-jsonld",
+
+        navigationLabel: "Other Tools and Services",
+
+        website: "https://akshat-881236.github.io/",
+
+        organization: "Akshat Network Hub"
+    };
+
+
+    /* ==========================================
+       1. SORT ARRAY USING ID
+    ========================================== */
+
+    function getSortedServices() {
+
+        return [...otherServices].sort(
+            (a, b) => a.id - b.id
+        );
+
+    }
+
+
+    /* ==========================================
+       2. DYNAMIC HTML LIST GENERATOR
+    ========================================== */
+
+    function renderOtherServices() {
+
+        const list = document.querySelector(
+            CONFIG.listSelector
+        );
+
+        if (!list) {
+            console.warn(
+                "ANH: Other services UL not found."
+            );
+            return;
+        }
+
+        const services = getSortedServices();
+
+        const fragment = document.createDocumentFragment();
+
+        services.forEach(service => {
+
+            const li = document.createElement("li");
+
+            li.dataset.serviceId = service.id;
+
+            const anchor = document.createElement("a");
+
+            anchor.href = service.link;
+
+            // Title becomes the hyperlink text.
+            anchor.textContent = service.title;
+
+            // Description is available as a tooltip.
+            anchor.title = service.description;
+
+            anchor.setAttribute(
+                "data-service-description",
+                service.description
+            );
+
+            anchor.target = "_blank";
+
+            anchor.rel = "noopener noreferrer";
+
+            li.appendChild(anchor);
+
+            fragment.appendChild(li);
+
+        });
+
+        // Replace previous entries without duplicates.
+        list.replaceChildren(fragment);
+
+        list.setAttribute(
+            "aria-label",
+            CONFIG.navigationLabel
+        );
+
+        list.dataset.generated = "true";
+
+    }
+
+
+    /* ==========================================
+       3. RUNTIME SITEMAP NAVIGATION
+    ========================================== */
+
+    function initializeRuntimeNavigation() {
+
+        const list = document.querySelector(
+            CONFIG.listSelector
+        );
+
+        if (!list) return;
+
+        let nav = list.closest("nav");
+
+        if (!nav) {
+
+            nav = document.createElement("nav");
+
+            nav.setAttribute(
+                "aria-label",
+                CONFIG.navigationLabel
+            );
+
+            nav.dataset.runtimeSitemap = "true";
+
+            list.parentNode.insertBefore(nav, list);
+
+            nav.appendChild(list);
+
+        }
+
+    }
+
+
+    /* ==========================================
+       4. JSON-LD ITEMLIST GENERATOR
+    ========================================== */
+
+    function generateJSONLD() {
+
+        const services = getSortedServices();
+
+        const structuredData = {
+
+            "@context": "https://schema.org",
+
+            "@type": "ItemList",
+
+            "name": "Other Tools and Services | Akshat Network Hub",
+
+            "description":
+                "A structured collection of URL inspection tools, SEO analyzers, validation systems, academic platforms and digital services connected with Akshat Network Hub.",
+
+            "url":
+                window.location.href.split("#")[0],
+
+            "itemListOrder":
+                "https://schema.org/ItemListOrderAscending",
+
+            "numberOfItems": services.length,
+
+            "itemListElement": services.map(
+                (service, index) => ({
+
+                    "@type": "ListItem",
+
+                    "position": index + 1,
+
+                    "name": service.title,
+
+                    "description": service.description,
+
+                    "url": service.link,
+
+                    "item": {
+
+                        "@type": "WebSite",
+
+                        "name": service.title,
+
+                        "url": service.link,
+
+                        "description": service.description
+
+                    }
+
+                })
+            )
+
+        };
+
+
+        // Create or update JSON-LD script.
+        let script = document.getElementById(
+            CONFIG.jsonLdId
+        );
+
+        if (!script) {
+
+            script = document.createElement("script");
+
+            script.id = CONFIG.jsonLdId;
+
+            script.type = "application/ld+json";
+
+            document.head.appendChild(script);
+
+        }
+
+        script.textContent = JSON.stringify(
+            structuredData,
+            null,
+            2
+        );
+
+    }
+
+
+    /* ==========================================
+       5. MASTER INITIALIZATION FUNCTION
+    ========================================== */
+
+    function initializeOtherServices() {
+
+        renderOtherServices();
+
+        initializeRuntimeNavigation();
+
+        generateJSONLD();
+
+        console.info(
+            "ANH Runtime Sitemap initialized:",
+            otherServices.length,
+            "services registered."
+        );
+
+    }
+
+
+    /* ==========================================
+       6. PUBLIC API
+    ========================================== */
+
+    window.ANHOtherServices = {
+
+        data: otherServices,
+
+        render: renderOtherServices,
+
+        refresh: initializeOtherServices,
+
+        generateJSONLD: generateJSONLD,
+
+        getSorted: getSortedServices
+
+    };
+
+
+    /* ==========================================
+       7. DOM READY
+    ========================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeOtherServices,
+            { once: true }
+        );
+
+    } else {
+
+        initializeOtherServices();
+
+    }
+
+})();
 
 // ================= CRAWLER =================
 async function crawl(url, d, max, origin) {
